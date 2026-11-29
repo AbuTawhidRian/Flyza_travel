@@ -41,7 +41,7 @@ const luxuryTours = [
     id: 4,
     title: "Sacred Umrah & Spiritual Elegance Journey",
     destination: "Makkah & Madinah, Saudi Arabia",
-    image: "https://images.unsplash.com/photo-1565552684305-7e23f0449914?w=1000&q=85",
+    image: "https://images.pexels.com/photos/32290182/pexels-photo-32290182.jpeg",
     duration: "12 Days / 11 Nights",
     group: "5-Star Haram View",
     rating: 4.99,
