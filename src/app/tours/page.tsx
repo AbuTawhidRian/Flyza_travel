@@ -62,7 +62,7 @@ const allTours = [
     reviews: 310,
     category: "Sacred Pilgrimages",
     difficulty: "Leisure",
-    image: "https://images.unsplash.com/photo-1565552684305-7e23f0449914?w=1000&q=85",
+    image: "https://images.pexels.com/photos/32290182/pexels-photo-32290182.jpeg",
     highlights: ["Direct Clock Tower Facing", "Haramain High-Speed Train", "Private Ziyarah"],
   },
   {
