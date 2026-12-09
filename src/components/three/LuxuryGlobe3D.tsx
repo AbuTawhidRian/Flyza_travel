@@ -32,6 +32,111 @@ function latLonToVector3(lat: number, lon: number, radius: number): THREE.Vector
   return new THREE.Vector3(x, y, z);
 }
 
+function createAirplaneSharedAssets() {
+  const bodyMat = new THREE.MeshBasicMaterial({ color: "#FFFBEB" });
+  const accentMat = new THREE.MeshBasicMaterial({ color: "#DFB76C" });
+
+  // Fuselage along +Z (nose) to -Z (tail)
+  const fuselageGeo = new THREE.CylinderGeometry(0.0046, 0.0026, 0.068, 10);
+  fuselageGeo.rotateX(Math.PI / 2);
+
+  // Pointed nose cone at +Z
+  const noseGeo = new THREE.ConeGeometry(0.0046, 0.018, 10);
+  noseGeo.rotateX(Math.PI / 2);
+  noseGeo.translate(0, 0, 0.043);
+
+  // Swept main wings in XZ plane (+y in 2D shape -> +Z nose)
+  const wingDepth = 0.0022;
+  const wingShape = new THREE.Shape();
+  wingShape.moveTo(0, 0.017);
+  wingShape.lineTo(0.046, -0.013);
+  wingShape.lineTo(0.046, -0.021);
+  wingShape.lineTo(0.005, -0.005);
+  wingShape.lineTo(0, -0.007);
+  wingShape.lineTo(-0.005, -0.005);
+  wingShape.lineTo(-0.046, -0.021);
+  wingShape.lineTo(-0.046, -0.013);
+  wingShape.closePath();
+
+  const wingGeo = new THREE.ExtrudeGeometry(wingShape, {
+    depth: wingDepth,
+    bevelEnabled: false,
+    steps: 1,
+  });
+  wingGeo.rotateX(Math.PI / 2);
+  wingGeo.translate(0, wingDepth / 2, 0);
+
+  // Horizontal tail stabilizers
+  const hTailDepth = 0.0018;
+  const hTailShape = new THREE.Shape();
+  hTailShape.moveTo(0, -0.023);
+  hTailShape.lineTo(0.02, -0.036);
+  hTailShape.lineTo(0.02, -0.041);
+  hTailShape.lineTo(0, -0.035);
+  hTailShape.lineTo(-0.02, -0.041);
+  hTailShape.lineTo(-0.02, -0.036);
+  hTailShape.closePath();
+
+  const hTailGeo = new THREE.ExtrudeGeometry(hTailShape, {
+    depth: hTailDepth,
+    bevelEnabled: false,
+    steps: 1,
+  });
+  hTailGeo.rotateX(Math.PI / 2);
+  hTailGeo.translate(0, hTailDepth / 2, 0);
+
+  // Vertical tail fin (+x in 2D shape -> +Z nose, +y -> +Y up)
+  const vTailDepth = 0.002;
+  const vTailShape = new THREE.Shape();
+  vTailShape.moveTo(-0.022, 0.002);
+  vTailShape.lineTo(-0.035, 0.022);
+  vTailShape.lineTo(-0.042, 0.022);
+  vTailShape.lineTo(-0.037, 0.002);
+  vTailShape.closePath();
+
+  const vTailGeo = new THREE.ExtrudeGeometry(vTailShape, {
+    depth: vTailDepth,
+    bevelEnabled: false,
+    steps: 1,
+  });
+  vTailGeo.rotateY(-Math.PI / 2);
+  vTailGeo.translate(vTailDepth / 2, 0, 0);
+
+  // Twin under-wing jet engine pods
+  const engineGeo = new THREE.CylinderGeometry(0.002, 0.002, 0.013, 8);
+  engineGeo.rotateX(Math.PI / 2);
+
+  return {
+    bodyMat,
+    accentMat,
+    fuselageGeo,
+    noseGeo,
+    wingGeo,
+    hTailGeo,
+    vTailGeo,
+    engineGeo,
+  };
+}
+
+function createAirplaneMesh(assets: ReturnType<typeof createAirplaneSharedAssets>): THREE.Group {
+  const plane = new THREE.Group();
+
+  const fuselage = new THREE.Mesh(assets.fuselageGeo, assets.bodyMat);
+  const nose = new THREE.Mesh(assets.noseGeo, assets.bodyMat);
+  const wings = new THREE.Mesh(assets.wingGeo, assets.bodyMat);
+  const hTail = new THREE.Mesh(assets.hTailGeo, assets.bodyMat);
+  const vTail = new THREE.Mesh(assets.vTailGeo, assets.accentMat);
+
+  const leftEngine = new THREE.Mesh(assets.engineGeo, assets.accentMat);
+  leftEngine.position.set(-0.016, -0.0028, 0.001);
+
+  const rightEngine = new THREE.Mesh(assets.engineGeo, assets.accentMat);
+  rightEngine.position.set(0.016, -0.0028, 0.001);
+
+  plane.add(fuselage, nose, wings, hTail, vTail, leftEngine, rightEngine);
+  return plane;
+}
+
 interface LuxuryGlobe3DProps {
   className?: string;
 }
@@ -217,7 +322,8 @@ export default function LuxuryGlobe3D({ className = "" }: LuxuryGlobe3DProps) {
     const hub = DESTINATIONS[0];
     const hubVec = latLonToVector3(hub.lat, hub.lon, RADIUS);
 
-    const pulseMeshes: { mesh: THREE.Mesh; curve: THREE.QuadraticBezierCurve3; speed: number; offset: number }[] = [];
+    const airplaneAssets = createAirplaneSharedAssets();
+    const planeTrails: { mesh: THREE.Group; curve: THREE.QuadraticBezierCurve3; speed: number; offset: number }[] = [];
     const nodeRings: THREE.Mesh[] = [];
 
     DESTINATIONS.forEach((dest, idx) => {
@@ -269,18 +375,14 @@ export default function LuxuryGlobe3D({ className = "" }: LuxuryGlobe3DProps) {
         const arcLine = new THREE.Line(arcGeo, arcMat);
         globeGroup.add(arcLine);
 
-        // Moving luminous traveler pulse along the arc
-        const travelerGeo = new THREE.SphereGeometry(0.02, 12, 12);
-        const travelerMat = new THREE.MeshBasicMaterial({
-          color: "#FFFBEB",
-        });
-        const travelerMesh = new THREE.Mesh(travelerGeo, travelerMat);
-        globeGroup.add(travelerMesh);
+        // Animated 3D airplane traversing along the arc
+        const airplaneGroup = createAirplaneMesh(airplaneAssets);
+        globeGroup.add(airplaneGroup);
 
-        pulseMeshes.push({
-          mesh: travelerMesh,
+        planeTrails.push({
+          mesh: airplaneGroup,
           curve,
-          speed: 0.22 + (idx % 4) * 0.04,
+          speed: 0.2 + (idx % 4) * 0.035,
           offset: idx * 0.13,
         });
       }
@@ -342,6 +444,12 @@ export default function LuxuryGlobe3D({ className = "" }: LuxuryGlobe3DProps) {
     // Animation Loop
     let animId = 0;
     const clock = new THREE.Clock();
+    const tempPos = new THREE.Vector3();
+    const tempTangent = new THREE.Vector3();
+    const tempUp = new THREE.Vector3();
+    const tempRight = new THREE.Vector3();
+    const tempOrthoUp = new THREE.Vector3();
+    const tempBasis = new THREE.Matrix4();
 
     const animate = () => {
       animId = requestAnimationFrame(animate);
@@ -361,11 +469,27 @@ export default function LuxuryGlobe3D({ className = "" }: LuxuryGlobe3DProps) {
       ring1.rotation.z = elapsed * 0.08;
       ring2.rotation.z = -elapsed * 0.05;
 
-      // Animate flight pulses along Bezier arcs
-      pulseMeshes.forEach((p) => {
+      // Animate 3D airplanes along Bezier flight arcs
+      planeTrails.forEach((p) => {
         const t = (elapsed * p.speed + p.offset) % 1;
-        const pt = p.curve.getPoint(t);
-        p.mesh.position.copy(pt);
+        p.curve.getPoint(t, tempPos);
+        p.curve.getTangent(t, tempTangent).normalize();
+
+        tempUp.copy(tempPos).normalize();
+        tempPos.addScaledVector(tempUp, 0.01);
+        p.mesh.position.copy(tempPos);
+
+        tempRight.crossVectors(tempUp, tempTangent);
+        if (tempRight.lengthSq() > 1e-6) {
+          tempRight.normalize();
+          tempOrthoUp.crossVectors(tempTangent, tempRight).normalize();
+          tempBasis.makeBasis(tempRight, tempOrthoUp, tempTangent);
+          p.mesh.quaternion.setFromRotationMatrix(tempBasis);
+        }
+
+        const edge = Math.min(t / 0.08, (1 - t) / 0.08, 1);
+        const smoothScale = edge * edge * (3 - 2 * edge);
+        p.mesh.scale.setScalar(smoothScale);
       });
 
       // Subtle breathing on destination rings
