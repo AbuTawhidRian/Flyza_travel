@@ -37,7 +37,7 @@ const pillars = [
     num: "06",
     icon: HeartHandshake,
     title: "Medical & Wellness Expertise",
-    description: "Specialized liaison for medical tourism with My 1 Health, coordinating appointments with world-renowned specialists.",
+    description: "Specialized liaison for medical tourism through our Healthcare Network, coordinating appointments with world-renowned specialists.",
   },
 ];
 

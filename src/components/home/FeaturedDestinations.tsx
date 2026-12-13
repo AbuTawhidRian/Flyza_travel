@@ -1,61 +1,73 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Plane } from "lucide-react";
 import TiltCard3D from "@/components/ui/TiltCard3D";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
 const curatedDestinations = [
   {
-    title: "Santorini & The Cyclades",
-    country: "Greece",
-    image: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=1200&q=85",
-    tag: "ISLAND RETREAT",
-    badge: "Bespoke Yachting",
-    tours: "12 Curated Itineraries",
+    title: "India — Heritage, Care & Himalayas",
+    country: "India",
+    airport: "DEL",
+    flightTime: "2h 45m",
+    image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&q=85",
+    tag: "CULTURAL & MEDICAL HUB",
+    badge: "Delhi, Agra & Chennai",
+    tours: "14 Curated Programs",
     span: "lg:col-span-2 lg:row-span-2 min-h-[420px] lg:min-h-[540px]",
   },
   {
-    title: "Kyoto & Mount Fuji",
-    country: "Japan",
-    image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1200&q=85",
-    tag: "ANCIENT HERITAGE",
-    badge: "Ryokan Sanctuary",
-    tours: "9 Curated Itineraries",
+    title: "Thailand — Bangkok & Phuket",
+    country: "Thailand",
+    airport: "BKK",
+    flightTime: "2h 30m",
+    image: "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?w=1200&q=85",
+    tag: "TROPICAL & WELLNESS",
+    badge: "Island & Medical Care",
+    tours: "12 Curated Programs",
     span: "lg:col-span-1 min-h-[260px]",
   },
   {
-    title: "Baa Atoll & Malé",
-    country: "Maldives",
-    image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1200&q=85",
-    tag: "OVERWATER SANCTUARY",
-    badge: "Private Lagoon",
-    tours: "15 Curated Itineraries",
+    title: "China — Beijing, Shanghai & Canton",
+    country: "China",
+    airport: "CAN",
+    flightTime: "4h 20m",
+    image: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=1200&q=85",
+    tag: "BUSINESS & HERITAGE",
+    badge: "Trade, Study & Tours",
+    tours: "10 Curated Programs",
     span: "lg:col-span-1 min-h-[260px]",
   },
   {
-    title: "The Swiss Alps & Zermatt",
-    country: "Switzerland",
-    image: "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=1200&q=85",
-    tag: "ALPINE PRESTIGE",
-    badge: "Scenic Express",
-    tours: "8 Curated Itineraries",
+    title: "Malaysia — Kuala Lumpur & Langkawi",
+    country: "Malaysia",
+    airport: "KUL",
+    flightTime: "3h 55m",
+    image: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=1200&q=85",
+    tag: "EDUCATION & ESCAPES",
+    badge: "Study, Work & Leisure",
+    tours: "15 Curated Programs",
     span: "lg:col-span-2 min-h-[300px]",
   },
   {
-    title: "Amalfi Coast & Capri",
-    country: "Italy",
-    image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?w=1200&q=85",
-    tag: "MEDITERRANEAN",
-    badge: "Clifftop Villas",
-    tours: "11 Curated Itineraries",
+    title: "Singapore — Marina Bay & Medical",
+    country: "Singapore",
+    airport: "SIN",
+    flightTime: "4h 15m",
+    image: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=1200&q=85",
+    tag: "PREMIER ASIAN HUB",
+    badge: "Skyline & Healthcare",
+    tours: "11 Curated Programs",
     span: "lg:col-span-1 min-h-[300px]",
   },
   {
-    title: "Maasai Mara Safari",
-    country: "Kenya",
-    image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1200&q=85",
-    tag: "WILDLIFE EXPEDITION",
-    badge: "Tented Luxury",
-    tours: "7 Curated Itineraries",
+    title: "UAE — Dubai & Abu Dhabi",
+    country: "UAE",
+    airport: "DXB",
+    flightTime: "5h 10m",
+    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=85",
+    tag: "GULF GATEWAY",
+    badge: "Visas, Transit & Luxury",
+    tours: "18 Curated Programs",
     span: "lg:col-span-1 min-h-[300px]",
   },
 ];
@@ -107,22 +119,27 @@ export default function FeaturedDestinations() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#040812]/95 via-[#040812]/35 to-transparent" />
 
-                  {/* Floating 3D Top Pill */}
-                  <div className="absolute top-5 left-5 translate-z-md">
+                  {/* Floating 3D Top Pills */}
+                  <div className="absolute top-5 left-5 right-5 flex items-center justify-between gap-2 translate-z-md">
                     <span className="bg-white/95 backdrop-blur-md text-[#040812] text-[10px] font-bold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full shadow-lg">
                       {dest.tag}
                     </span>
-                  </div>
-
-                  <div className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300 translate-z-md">
-                    <ArrowUpRight className="w-5 h-5" />
+                    <span className="glass-obsidian text-[#E8C987] text-[10px] font-mono font-bold uppercase tracking-[0.14em] px-3 py-1.5 rounded-full shadow-lg inline-flex items-center gap-1.5">
+                      <Plane className="w-3 h-3 text-[#E8C987]" />
+                      <span>CGP ✈ {dest.airport}</span>
+                    </span>
                   </div>
 
                   {/* Floating 3D Bottom Copy */}
                   <div className="absolute bottom-6 left-6 right-6 text-white translate-z-sm">
-                    <span className="text-[#E8C987] text-xs font-bold uppercase tracking-widest block mb-1">
-                      {dest.country} · {dest.badge}
-                    </span>
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span className="text-[#E8C987] text-xs font-bold uppercase tracking-widest">
+                        {dest.country} · {dest.badge}
+                      </span>
+                      <span className="text-[10px] font-mono text-slate-300 uppercase tracking-wider">
+                        {dest.flightTime} flight
+                      </span>
+                    </div>
                     <h3 className="text-xl sm:text-2xl font-serif-luxury font-medium text-white mb-2 group-hover:text-[#FFF2CC] transition-colors">
                       {dest.title}
                     </h3>

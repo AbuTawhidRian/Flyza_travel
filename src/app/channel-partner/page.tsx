@@ -23,7 +23,6 @@ const partnerCountries: PartnerCountry[] = [
       "Max Super Speciality Hospitals",
       "Medanta – The Medicity",
       "Manipal Hospitals",
-      "Narayana Institute of Cardiac Sciences",
     ],
   },
   {
@@ -258,7 +257,7 @@ export default function ChannelPartnerPage() {
     e.preventDefault();
     if (!selectedCountry) return;
 
-    const message = `✈️ *FLYZA & MY 1 HEALTH*
+    const message = `✈️ *FLYZA HEALTHCARE NETWORK*
 _Global Medical Tourism Concierge_
 ━━━━━━━━━━━━━━━━━━━━
 🏥 *APPOINTMENT / TREATMENT INQUIRY*
@@ -271,7 +270,7 @@ _Global Medical Tourism Concierge_
 
 Please arrange doctor consultation availability, treatment cost estimation, and medical visa facilitation.
 ━━━━━━━━━━━━━━━━━━━━
-📍 _Flyza Tours & Travels · GEC, Chattogram_`;
+📍 _Flyza · GEC, Chattogram_`;
 
     const whatsappUrl = `https://wa.me/8801334225588?text=${encodeURIComponent(message)}`;
     if (typeof window !== "undefined") {
@@ -281,7 +280,7 @@ Please arrange doctor consultation availability, treatment cost estimation, and 
   };
 
   const handleDirectWhatsApp = (country: string, hospitals: string[]) => {
-    const message = `✈️ *FLYZA & MY 1 HEALTH*
+    const message = `✈️ *FLYZA HEALTHCARE NETWORK*
 _Global Medical Tourism Concierge_
 ━━━━━━━━━━━━━━━━━━━━
 🏥 *CONSULTATION INQUIRY: ${country.toUpperCase()}*
@@ -291,7 +290,7 @@ I am requesting consultation & treatment details for accredited hospitals in *${
 
 Please connect me with a senior Flyza medical tourism concierge.
 ━━━━━━━━━━━━━━━━━━━━
-📍 _Flyza Tours & Travels · GEC, Chattogram_`;
+📍 _Flyza · GEC, Chattogram_`;
 
     const whatsappUrl = `https://wa.me/8801334225588?text=${encodeURIComponent(message)}`;
     if (typeof window !== "undefined") {
@@ -307,13 +306,13 @@ Please connect me with a senior Flyza medical tourism concierge.
         
         <div className="relative max-w-[1400px] mx-auto px-6 sm:px-10 text-center">
           <span className="text-[#C5A059] font-bold text-xs uppercase tracking-[0.28em] block mb-4">
-            ✦ Strategic Global Healthcare Alliance
+            ✦ Healthcare Network
           </span>
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-serif-luxury font-normal tracking-tight mb-6">
-            Our Trusted Channel Partner
+            Your Trusted Channel Partner
           </h1>
           <p className="text-slate-300 text-sm sm:text-base md:text-lg max-w-3xl mx-auto font-light leading-relaxed">
-            Flyza Tours & Travels is proud to collaborate with <strong>My 1 Health</strong>, connecting patients with world-class medical treatments, specialized care, and affordable healthcare solutions.
+            Flyza connects patients through our global <strong>Healthcare Network</strong> with world-class medical treatments, specialized care, and accredited international hospital associates.
           </p>
         </div>
       </div>
@@ -326,13 +325,13 @@ Please connect me with a senior Flyza medical tourism concierge.
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/partner_banner.jpg"
-              alt="My 1 Health & Flyza Collaboration"
+              alt="Flyza Healthcare Network"
               className="w-full h-full object-cover object-center"
             />
           </div>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 px-2 font-medium">
             <span className="text-slate-800 font-semibold tracking-wide">
-              ✦ Official Strategic Collaboration: Flyza Tours & Travels × My 1 Health
+              ✦ Flyza Global Healthcare Network
             </span>
             <div className="flex items-center gap-2 text-emerald-700 bg-emerald-50 px-4 py-2 rounded-full border border-emerald-100">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
@@ -352,25 +351,25 @@ Please connect me with a senior Flyza medical tourism concierge.
 
           <div className="space-y-6 text-slate-600 leading-relaxed font-light text-base">
             <p>
-              <strong>My 1 Health</strong> is a global medical referral service dedicated to providing patients access to world-class medical treatments and specialized care at top-ranked hospitals and clinics across the globe.
+              Our <strong>Healthcare Network</strong> is dedicated to providing patients access to world-class medical treatments and specialized care at top-ranked hospitals and clinics across the globe.
             </p>
             <p>
-              With a patient-focused approach, My 1 Health guides individuals through their entire medical journey, from initial specialist consultations and second medical opinions to treatment coordination, visa and travel logistics, accommodation arrangements, and post-treatment follow-up.
+              With a patient-focused approach, our medical coordination team guides individuals through their entire medical journey, from initial specialist consultations and second medical opinions to treatment coordination, visa and travel logistics, accommodation arrangements, and post-treatment follow-up.
             </p>
             <p>
-              With over 1,000 partner hospitals worldwide, My 1 Health ensures that patients receive the highest quality care at competitive rates, without any referral fees or hidden charges.
+              With over 1,000 partner hospitals worldwide, we ensure that patients receive the highest quality care at competitive rates, without any referral fees or hidden charges.
             </p>
             <p>
-              Through our exclusive partnership, <strong>Flyza Tours & Travels</strong> bridges the gap between travel and healthcare. We handle your flight ticketing, medical visa assistance, hotel accommodation, airport transfers, and local transport, while My 1 Health coordinates all your medical appointments, hospital admissions, and doctor consultations.
+              <strong>Flyza</strong> bridges the gap between travel and healthcare. We handle your flight ticketing, medical visa assistance, hotel accommodation, airport transfers, and local transport, while coordinating all your medical appointments, hospital admissions, and doctor consultations.
             </p>
           </div>
 
           <div className="my-12 p-8 sm:p-10 bg-[#050B14] rounded-2xl text-white border border-[#C5A059]/30 shadow-xl">
             <h3 className="text-2xl font-serif-luxury text-[#DFB76C] mb-3">
-              Our Partnership with My 1 Health
+              Flyza Healthcare Network
             </h3>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-light mb-6">
-              Through our trusted channel partnership, Flyza and My 1 Health provide seamless, stress-free medical tourism packages. From obtaining medical visa approval to personalized treatment planning, airport-to-hospital transfers, dedicated patient coordination, and comprehensive post-care support, we ensure your medical journey is smooth, comfortable, and cost-effective.
+              As your trusted channel partner, Flyza delivers seamless, stress-free medical tourism support. From obtaining medical visa approval to personalized treatment planning, airport-to-hospital transfers, dedicated patient coordination, and comprehensive post-care support, we ensure your medical journey is smooth, comfortable, and cost-effective.
             </p>
             <p className="text-xs sm:text-sm text-slate-400 font-medium">
               Direct your care needs to our team and let us connect you to specialized healthcare institutions worldwide with ease and peace of mind.
@@ -399,10 +398,10 @@ Please connect me with a senior Flyza medical tourism concierge.
               ✦ International Network
             </span>
             <h2 className="text-3xl sm:text-5xl font-serif-luxury font-normal text-[#0A1128] tracking-tight mb-4">
-              Associated Healthcare Partners by Country
+              Healthcare Associates by Country
             </h2>
             <p className="text-slate-500 text-sm sm:text-base font-light">
-              Select any country below to view associated hospital networks and request confirmed appointment scheduling.
+              Select any country below to view Healthcare Associates and request confirmed appointment scheduling.
             </p>
           </div>
 
@@ -418,7 +417,7 @@ Please connect me with a senior Flyza medical tourism concierge.
                       <span className="text-3xl">{partner.flag}</span>
                       <div>
                         <h3 className="font-serif-luxury font-bold text-[#0A1128] text-lg sm:text-xl">
-                          Our Associated Healthcare Partners in {partner.country}
+                          Healthcare Associates in {partner.country}
                         </h3>
                         <span className="text-[11px] font-semibold text-[#C5A059] uppercase tracking-wider block mt-0.5">
                           {partner.tier}
@@ -474,7 +473,7 @@ Please connect me with a senior Flyza medical tourism concierge.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a
-                href="https://wa.me/8801334225588?text=Hello%20Flyza%2C%20I%20would%20like%20to%20inquire%20about%20Medical%20Tourism%20and%20Doctor%20Appointments%20with%20My%201%20Health."
+                href="https://wa.me/8801334225588?text=Hello%20Flyza%2C%20I%20would%20like%20to%20inquire%20about%20Medical%20Tourism%20and%20Doctor%20Appointments%20through%20your%20Healthcare%20Network."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-[0.18em] px-8 py-4 rounded-full shadow-lg hover:scale-105 transition-all inline-flex items-center gap-2"
@@ -512,7 +511,7 @@ Please connect me with a senior Flyza medical tourism concierge.
                   Appointment Request · {selectedCountry.country}
                 </h3>
                 <p className="text-xs text-[#C5A059] font-bold uppercase tracking-wider">
-                  Flyza & My 1 Health Concierge
+                  Flyza Healthcare Network Concierge
                 </p>
               </div>
             </div>

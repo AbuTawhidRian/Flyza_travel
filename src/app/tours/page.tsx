@@ -1,8 +1,84 @@
 "use client";
 
 import { useState } from "react";
-import { Clock, Users, Star, MapPin, Search, SlidersHorizontal, ArrowRight, MessageCircle } from "lucide-react";
+import {
+  Clock,
+  Users,
+  Star,
+  MapPin,
+  Search,
+  SlidersHorizontal,
+  ArrowRight,
+  MessageCircle,
+  HeartPulse,
+  Plane,
+  Sparkles,
+  ShieldCheck,
+  Globe2,
+  Briefcase,
+  GraduationCap,
+  FileCheck2,
+} from "lucide-react";
 import Link from "next/link";
+
+const coreServices = [
+  {
+    num: "01",
+    title: "Medical Tourism",
+    desc: "Hospital referrals, second opinions, and medical travel support across India, Thailand, Singapore, UAE & 20+ nations.",
+    icon: HeartPulse,
+    href: "/channel-partner",
+  },
+  {
+    num: "02",
+    title: "Air Ticketing",
+    desc: "Worldwide Economy, Business, and First Class airfares with instant reissuance and airport concierge.",
+    icon: Plane,
+    href: "/contact",
+  },
+  {
+    num: "03",
+    title: "Umrah",
+    desc: "5-star Haram-view Umrah packages with visa processing, Haramain train transfers, and guided Ziyarah.",
+    icon: Sparkles,
+    href: "/contact",
+  },
+  {
+    num: "04",
+    title: "Hajj",
+    desc: "Complete Hajj arrangements with scholar guidance, flights, accommodation, and dedicated support.",
+    icon: ShieldCheck,
+    href: "/contact",
+  },
+  {
+    num: "05",
+    title: "Tour Packages",
+    desc: "Curated leisure escapes across India, Thailand, China, Malaysia, Singapore, UAE, and worldwide destinations.",
+    icon: Globe2,
+    href: "#tour-catalog",
+  },
+  {
+    num: "06",
+    title: "Employment Visa",
+    desc: "Verified documentation and advisory support for international employment visas and work placements.",
+    icon: Briefcase,
+    href: "/contact",
+  },
+  {
+    num: "07",
+    title: "Student Visa / Education Consultancy",
+    desc: "University admissions, scholarship guidance, and student visa filing for leading global destinations.",
+    icon: GraduationCap,
+    href: "/contact",
+  },
+  {
+    num: "08",
+    title: "All Country Visa Processing",
+    desc: "Tourist, business, and family visit visa processing with complete file preparation and interview readiness.",
+    icon: FileCheck2,
+    href: "/contact",
+  },
+];
 
 const allTours = [
   {
@@ -152,18 +228,94 @@ export default function ToursPage() {
         <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#C5A059_1px,transparent_1px)] [background-size:24px_24px]" />
         <div className="relative max-w-[1400px] mx-auto px-6 sm:px-10 text-center">
           <span className="text-[#C5A059] font-bold text-xs uppercase tracking-[0.28em] block mb-4">
-            ✦ Curated Travel Catalog
+            ✦ Flyza Aviation, Visa &amp; Travel Desk
           </span>
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-serif-luxury font-normal tracking-tight mb-4">
-            Bespoke Tour Packages
+            Our Services
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-light leading-relaxed">
-            Every itinerary is personally orchestrated with verified 5-star properties, private transfers, and 24/7 dedicated concierge care.
+          <p className="text-slate-300 text-sm sm:text-base md:text-lg max-w-3xl mx-auto font-light leading-relaxed">
+            Medical Tourism, Air Ticketing, Umrah, Hajj, Tour Packages, Employment Visa, Student Visa / Education Consultancy, and All Country Visa Processing—crafted with five-star precision.
           </p>
         </div>
       </div>
 
       <div className="max-w-[1500px] mx-auto px-6 sm:px-10 lg:px-14 py-14">
+        {/* 8 Core Services Matrix */}
+        <div className="mb-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <div>
+              <span className="text-[#C5A059] font-bold text-xs uppercase tracking-[0.25em] block mb-2">
+                ✦ 8 Core Pillars
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-serif-luxury font-normal text-[#0A1128]">
+                Complete Travel &amp; Visa Services
+              </h2>
+            </div>
+            <p className="text-slate-500 text-xs sm:text-sm max-w-md font-light">
+              Select any service below to speak directly with a Flyza advisor on WhatsApp.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {coreServices.map((svc) => {
+              const Icon = svc.icon;
+              return (
+                <div
+                  key={svc.num}
+                  className="bg-white rounded-3xl p-6 border border-slate-100 shadow-[0_4px_25px_rgba(0,0,0,0.03)] flex flex-col justify-between card-luxury group"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-11 h-11 rounded-2xl bg-[#0A1128] text-[#C5A059] flex items-center justify-center group-hover:bg-[#C5A059] group-hover:text-[#0A1128] transition-colors">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="font-mono text-xs font-bold text-[#C5A059]">
+                        {svc.num}
+                      </span>
+                    </div>
+                    <h3 className="font-serif-luxury font-bold text-lg text-[#0A1128] mb-2">
+                      {svc.title}
+                    </h3>
+                    <p className="text-slate-500 text-xs leading-relaxed font-light mb-5">
+                      {svc.desc}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-3 border-t border-slate-100">
+                    <a
+                      href={`https://wa.me/8801334225588?text=${encodeURIComponent(
+                        `Hello Flyza, I would like information about ${svc.title}.`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold uppercase tracking-wider py-2.5 rounded-xl transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>WhatsApp</span>
+                    </a>
+                    <Link
+                      href={svc.href}
+                      className="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-[#0A1128] text-[#0A1128] hover:text-[#DFB76C] text-[11px] font-bold uppercase tracking-wider transition-colors"
+                    >
+                      Details
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Tour Packages Catalog Anchor */}
+        <div id="tour-catalog" className="mb-6">
+          <span className="text-[#C5A059] font-bold text-xs uppercase tracking-[0.25em] block mb-2">
+            ✦ Service 05 · Tour Packages
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-serif-luxury font-normal text-[#0A1128]">
+            Curated Tour Packages
+          </h2>
+        </div>
+
         {/* Search & Filter Bar */}
         <div className="bg-white rounded-3xl shadow-[0_4px_30px_rgba(0,0,0,0.04)] border border-slate-100 p-6 mb-12 flex flex-col lg:flex-row gap-5 items-center justify-between">
           {/* Search Input */}
@@ -211,10 +363,10 @@ export default function ToursPage() {
 
         {/* Results Count */}
         <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-8">
-          Showing <span className="text-[#0A1128] font-black">{filtered.length}</span> Curated Packages
+          Showing <span className="text-[#0A1128] font-black">{filtered.length}</span> Tour Packages
         </div>
 
-        {/* Packages Grid */}
+        {/* Tour Packages Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {filtered.map((tour) => (
             <div

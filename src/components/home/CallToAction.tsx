@@ -21,7 +21,7 @@ export default function CallToAction() {
         <div className="inline-flex items-center justify-center px-6 py-3.5 rounded-2xl bg-white/95 mb-8 shadow-2xl border border-[#C5A059]/40 animate-float-3d">
           <Image
             src="/logo.png"
-            alt="Flyza Tours & Travels"
+            alt="Flyza"
             width={200}
             height={64}
             className="h-13 sm:h-15 w-auto object-contain"
@@ -29,7 +29,7 @@ export default function CallToAction() {
         </div>
 
         <span className="text-[#E8C987] font-bold text-xs uppercase tracking-[0.3em] block mb-4">
-          Flyza Tours & Travels
+          Flyza
         </span>
 
         <h2 className="text-3xl sm:text-5xl md:text-6xl font-serif-luxury font-medium text-white mb-6 tracking-tight leading-[1.1]">

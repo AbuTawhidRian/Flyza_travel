@@ -31,7 +31,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ id:
   const { id } = await params;
   const tour = tours[id] ?? tours["1"];
 
-  const bookingMessage = `✈️ *FLYZA TOURS & TRAVELS*
+  const bookingMessage = `✈️ *FLYZA*
 _Beyond Every Journey_
 ━━━━━━━━━━━━━━━━━━━━
 🏝️ *BESPOKE TOUR BOOKING INQUIRY*

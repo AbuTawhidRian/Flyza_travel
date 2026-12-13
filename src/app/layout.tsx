@@ -4,10 +4,11 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Flyza Tours & Travels | Beyond Every Journey",
+  title: "Flyza | Beyond Every Journey",
   description:
-    "Flyza Tours & Travels – Beyond Every Journey. Curators of bespoke worldwide journeys, luxury escapes, sacred Umrah tours, and global medical concierge services. Headquartered in GEC, Chattogram, Bangladesh.",
-  keywords: "Flyza, Flyza Tours and Travels, luxury travel agency, chattogram travel agency, bespoke tours, umrah packages, medical tourism, beyond every journey",
+    "Flyza – Beyond Every Journey. Your trusted partner for medical tourism, air ticketing, Umrah & Hajj, curated tour packages, employment & student visas, and global visa processing. Headquartered in GEC, Chattogram, Bangladesh.",
+  keywords:
+    "Flyza, global travel consultancy, chattogram travel agency, medical tourism, air ticketing, umrah, hajj, tour packages, employment visa, student visa, education consultancy, visa processing, beyond every journey",
   icons: {
     icon: "/logo.png",
   },

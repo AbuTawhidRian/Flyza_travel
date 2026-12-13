@@ -16,7 +16,7 @@ const testimonials = [
     tour: "VIP Sacred Umrah Experience",
   },
   {
-    quote: "When my father needed specialized cardiac consultation in Apollo Chennai, Flyza and My 1 Health handled hospital appointments, medical visas, and airport transfers within 48 hours. Lifesaving service.",
+    quote: "When my father needed specialized cardiac consultation in Apollo Chennai, Flyza and its Healthcare Network handled hospital appointments, medical visas, and airport transfers within 48 hours. Lifesaving service.",
     name: "Syed Rehan Ahmed",
     location: "Sylhet, Bangladesh",
     tour: "Medical Concierge · Apollo Hospitals",

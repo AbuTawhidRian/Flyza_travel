@@ -41,12 +41,12 @@ const contactCards = [
 
 const faqs = [
   {
-    q: "Where is Flyza Tours & Travels situated?",
+    q: "Where is Flyza situated?",
     a: "Our executive headquarters is located at 1st Floor, House No. 87, Road No. 7, O.R. Nizam Road, directly beside Sanmar Ocean City at GEC Circle, Chattogram, Bangladesh.",
   },
   {
-    q: "What travel management services do you offer?",
-    a: "We curate bespoke international holidays, sacred VIP Umrah tours, worldwide medical tourism with My 1 Health, airline ticketing, luxury hotel bookings, and comprehensive visa advisory services.",
+    q: "What services does Flyza offer?",
+    a: "We provide Medical Tourism, Air Ticketing, Umrah & Hajj packages, Tour Packages, Employment Visa, Student Visa / Education Consultancy, and All Country Visa Processing.",
   },
   {
     q: "How does the WhatsApp consultation work?",
@@ -66,14 +66,14 @@ export default function ContactPage() {
     email: "",
     phone: "",
     destination: "",
-    serviceType: "Bespoke Holiday Package",
+    serviceType: "Medical Tourism",
     message: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const formattedMessage = `✈️ *FLYZA TOURS & TRAVELS*
+    const formattedMessage = `✈️ *FLYZA*
 _Beyond Every Journey_
 ━━━━━━━━━━━━━━━━━━━━
 📋 *VIP CONSULTATION & BOOKING INQUIRY*
@@ -196,7 +196,7 @@ ${form.message ? form.message : "Please provide customized itinerary options, fl
                         email: "",
                         phone: "",
                         destination: "",
-                        serviceType: "Bespoke Holiday Package",
+                        serviceType: "Medical Tourism",
                         message: "",
                       });
                     }}
@@ -288,12 +288,14 @@ ${form.message ? form.message : "Please provide customized itinerary options, fl
                       onChange={(e) => setForm({ ...form, serviceType: e.target.value })}
                       className="w-full px-4 py-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#C5A059]/20 focus:border-[#C5A059] bg-white font-medium"
                     >
-                      <option>Bespoke Holiday & Tour Packages</option>
-                      <option>VIP Umrah & Sacred Journeys</option>
-                      <option>Global Medical Tourism (My 1 Health)</option>
-                      <option>First & Business Class Air Tickets</option>
-                      <option>Visa Processing & Legal Advisory</option>
-                      <option>Corporate Retreats & Luxury Charters</option>
+                      <option>Medical Tourism</option>
+                      <option>Air Ticketing</option>
+                      <option>Umrah</option>
+                      <option>Hajj</option>
+                      <option>Tour Packages</option>
+                      <option>Employment Visa</option>
+                      <option>Student Visa / Education Consultancy</option>
+                      <option>All Country Visa Processing</option>
                     </select>
                   </div>
 
@@ -337,7 +339,7 @@ ${form.message ? form.message : "Please provide customized itinerary options, fl
                 </div>
                 <div>
                   <h3 className="font-brand-heading font-black text-xl text-white">
-                    Flyza Tours & Travels
+                    Flyza
                   </h3>
                   <p className="text-[10px] text-[#C5A059] uppercase tracking-[0.24em] font-extrabold mt-0.5">
                     Beyond Every Journey

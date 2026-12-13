@@ -1,21 +1,21 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, Phone, MapPin, MessageCircle, ArrowRight, Globe } from "lucide-react";
+import { Mail, Phone, MapPin, MessageCircle, ArrowRight } from "lucide-react";
 
 const footerNavigation = {
   Portfolios: [
-    { label: "Bespoke Tour Packages", href: "/tours" },
+    { label: "Our Services", href: "/tours" },
     { label: "Featured Destinations", href: "/destinations" },
-    { label: "Channel Partner (My 1 Health)", href: "/channel-partner" },
-    { label: "Sacred Umrah Journeys", href: "/tours" },
-    { label: "Private Island Escapes", href: "/tours" },
+    { label: "Healthcare Network", href: "/channel-partner" },
+    { label: "Umrah & Hajj Journeys", href: "/tours" },
+    { label: "Tour Packages", href: "/tours" },
   ],
   Services: [
-    { label: "International Air Ticketing", href: "/contact" },
-    { label: "Global Medical Tourism", href: "/channel-partner" },
-    { label: "Visa Processing & Advisory", href: "/contact" },
-    { label: "Luxury Hotel & Resort Bookings", href: "/contact" },
-    { label: "Corporate Travel Management", href: "/contact" },
+    { label: "Medical Tourism", href: "/channel-partner" },
+    { label: "Air Ticketing", href: "/contact" },
+    { label: "Employment Visa", href: "/contact" },
+    { label: "Student Visa & Education", href: "/contact" },
+    { label: "All Country Visa Processing", href: "/contact" },
   ],
   Company: [
     { label: "About Flyza Legacy", href: "/about" },
@@ -68,7 +68,7 @@ export default function Footer() {
               <div className="bg-white/95 rounded-2xl p-3 border border-[#C5A059]/40 shadow-lg inline-flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.02]">
                 <Image
                   src="/logo.png"
-                  alt="Flyza Tours & Travels - Beyond Every Journey"
+                  alt="Flyza - Beyond Every Journey"
                   width={180}
                   height={56}
                   className="h-12 sm:h-13 w-auto object-contain"
@@ -167,7 +167,7 @@ export default function Footer() {
 
         {/* Bottom Strip */}
         <div className="border-t border-slate-900 mt-16 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} Flyza Tours & Travels. All rights reserved. BEYOND EVERY JOURNEY.</p>
+          <p>© {new Date().getFullYear()} Flyza. All rights reserved. BEYOND EVERY JOURNEY.</p>
           <div className="flex items-center gap-4">
             <a
               href="https://wa.me/8801334225588"

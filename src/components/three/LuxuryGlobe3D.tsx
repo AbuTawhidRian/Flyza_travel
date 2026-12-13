@@ -12,15 +12,14 @@ interface DestinationNode {
 
 const DESTINATIONS: DestinationNode[] = [
   { name: "Chattogram Hub", lat: 22.3569, lon: 91.7832, isHub: true },
-  { name: "Dubai", lat: 25.2048, lon: 55.2708 },
-  { name: "Makkah", lat: 21.4225, lon: 39.8262 },
-  { name: "Maldives", lat: 4.1755, lon: 73.5093 },
-  { name: "Zurich", lat: 47.3769, lon: 8.5417 },
-  { name: "Santorini", lat: 36.3932, lon: 25.4615 },
-  { name: "Kyoto", lat: 35.0116, lon: 135.7681 },
+  { name: "India", lat: 28.6139, lon: 77.209 },
+  { name: "Thailand", lat: 13.7563, lon: 100.5018 },
+  { name: "China", lat: 23.1291, lon: 113.2644 },
+  { name: "Malaysia", lat: 3.139, lon: 101.6869 },
   { name: "Singapore", lat: 1.3521, lon: 103.8198 },
+  { name: "UAE", lat: 25.2048, lon: 55.2708 },
+  { name: "Makkah", lat: 21.4225, lon: 39.8262 },
   { name: "London", lat: 51.5074, lon: -0.1278 },
-  { name: "New York", lat: 40.7128, lon: -74.006 },
 ];
 
 function latLonToVector3(lat: number, lon: number, radius: number): THREE.Vector3 {

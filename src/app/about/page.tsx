@@ -47,7 +47,7 @@ export default function AboutPage() {
             Beyond Every Journey
           </h1>
           <p className="text-slate-300 text-sm sm:text-base md:text-lg max-w-3xl mx-auto font-light leading-relaxed">
-            Headquartered in Chattogram, Bangladesh, Flyza Tours & Travels was founded to redefine high-end leisure, sacred spiritual pilgrimages, and accredited global medical travel.
+            Headquartered in Chattogram, Bangladesh, Flyza was founded to redefine international air ticketing, curated journeys, sacred Umrah &amp; Hajj pilgrimages, global visa consultancy, and accredited medical travel.
           </p>
         </div>
       </div>
@@ -79,10 +79,10 @@ export default function AboutPage() {
               A Bespoke Travel Consultancy Born From a Passion for Discovery
             </h2>
             <p className="text-slate-600 leading-relaxed font-light text-base">
-              At <strong>Flyza Tours & Travels</strong>, we believe travel is transformative. Located at O.R. Nizam Road, GEC, Chattogram, our senior advisors handle luxury vacations, VIP Umrah journeys, and accredited medical travel with unmatched care.
+              At <strong>Flyza</strong>, we believe every journey should be seamless. Located at O.R. Nizam Road, GEC, Chattogram, our senior advisors handle medical tourism, global air ticketing, Umrah &amp; Hajj, tour packages, employment &amp; student visas, and all-country visa processing with unmatched care.
             </p>
             <p className="text-slate-600 leading-relaxed font-light text-base">
-              Whether you are seeking the pristine seclusion of an overwater bungalow in the Maldives, private yacht charters through the Greek Islands, cultural immersion across Switzerland and Turkey, or accredited medical referrals via My 1 Health, Flyza coordinates every touchpoint with five-star precision.
+              Whether you are flying to India, Thailand, China, Malaysia, Singapore, or the UAE for leisure, education, employment, or specialized care through our Healthcare Network, Flyza coordinates every touchpoint with five-star precision.
             </p>
 
             <div className="space-y-3.5 pt-2">

@@ -9,8 +9,8 @@ import { Menu, X, Phone, MessageCircle, ArrowUpRight } from "lucide-react";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Packages", href: "/tours" },
-  { label: "My 1 Health", href: "/channel-partner" },
+  { label: "Our Services", href: "/tours" },
+  { label: "Healthcare Network", href: "/channel-partner" },
   { label: "Destinations", href: "/destinations" },
   { label: "Contact", href: "/contact" },
 ];
@@ -44,7 +44,7 @@ export default function Navbar() {
             <Link href="/" className="flex items-center group flex-shrink-0">
               <Image
                 src="/logo.png"
-                alt="Flyza Tours & Travels - Beyond Every Journey"
+                alt="Flyza - Beyond Every Journey"
                 width={175}
                 height={54}
                 className="h-10 sm:h-11 md:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"

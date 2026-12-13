@@ -66,7 +66,7 @@ export default function HeroSection() {
             </h1>
 
             <p className="text-sm sm:text-base md:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 mb-9 font-light leading-relaxed">
-              From secluded Maldives lagoons and Swiss Alpine retreats to sacred Umrah packages and accredited medical tourism concierge—Flyza curates the extraordinary.
+              From seamless air ticketing, Umrah &amp; Hajj, and curated tours across India, Thailand, China, Malaysia, Singapore, and the UAE to global visa processing and medical tourism—Flyza takes you beyond.
             </p>
 
             {/* 3D-Elevated Glassmorphic Concierge Console */}
@@ -132,7 +132,7 @@ export default function HeroSection() {
                   <span className="font-bold text-slate-700 tracking-wider uppercase text-[10px] mr-1">
                     Trending:
                   </span>
-                  {["Maldives", "Switzerland", "Dubai", "Umrah", "Turkey", "Japan"].map((tag) => (
+                  {["India", "Thailand", "China", "Malaysia", "Singapore", "UAE"].map((tag) => (
                     <button
                       key={tag}
                       type="button"
